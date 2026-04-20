@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSSForge — Live Theme Editor</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <div class="logo-dot"></div>
+            CSS<span>Forge</span>
+        </div>
+        <div class="header-actions">
+            <button class="btn" onclick="resetDefaults()">↺ Reset</button>
+            <button class="btn btn-primary" onclick="openExport()">Export CSS</button>
+        </div>
+    </header>
+
+    <!-- SIDEBAR -->
+    <aside>
+
+        <div class="section-header">Presets</div>
+        <div class="presets-row">
+            <button class="preset-chip" onclick="applyPreset('ocean')">
+                <span class="preset-dot" style="background:#3b82f6"></span> Ocean
+            </button>
+            <button class="preset-chip" onclick="applyPreset('rose')">
+                <span class="preset-dot" style="background:#f43f5e"></span> Rose
+            </button>
+            <button class="preset-chip" onclick="applyPreset('forest')">
+                <span class="preset-dot" style="background:#22c55e"></span> Forest
+            </button>
+            <button class="preset-chip" onclick="applyPreset('amber')">
+                <span class="preset-dot" style="background:#f59e0b"></span> Amber
+            </button>
+            <button class="preset-chip" onclick="applyPreset('midnight')">
+                <span class="preset-dot" style="background:#818cf8"></span> Midnight
+            </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- COLORS -->
+        <div class="section-header">Colors</div>
+
+        <div class="control-row">
+            <div class="control-label">
+                <b>Primary</b>
+                --primary
+            </div>
+            <div class="color-wrap">
+                <input type="color" id="c-primary" value="#6c63ff" oninput="setVar('--primary', this.value)">
+            </div>
+        </div>
+
+        <div class="control-row">
+            <div class="control-label">
+                <b>Secondary</b>
+                --secondary
+            </div>
+            <div class="color-wrap">
+                <input type="color" id="c-secondary" value="#ff6584" oninput="setVar('--secondary', this.value)">
+            </div>
+        </div>
+
+        <div class="control-row">
+            <div class="control-label">
+                <b>Accent</b>
+                --accent
+            </div>
+            <div class="color-wrap">
+                <input type="color" id="c-accent" value="#43e97b" oninput="setVar('--accent', this.value)">
+            </div>
+        </div>
+
+        <div class="control-row">
+            <div class="control-label">
+                <b>Background</b>
+                --bg
+            </div>
+            <div class="color-wrap">
+                <input type="color" id="c-bg" value="#ffffff" oninput="setVar('--bg', this.value)">
+            </div>
+        </div>
+
+        <div class="control-row">
+            <div class="control-label">
+                <b>Surface</b>
+                --surface
+            </div>
+            <div class="color-wrap">
+                <input type="color" id="c-surface" value="#f4f4f8" oninput="setVar('--surface', this.value)">
+            </div>
+        </div>
+
+        <div class="control-row">
+            <div class="control-label">
+                <b>Text</b>
+                --text
+            </div>
+            <div class="color-wrap">
+                <input type="color" id="c-text" value="#1a1a2e" oninput="setVar('--text', this.value)">
+            </div>
+        </div>
+
+        <div class="control-row">
+            <div class="control-label">
+                <b>Muted text</b>
+                --text-muted
+            </div>
+            <div class="color-wrap">
+                <input type="color" id="c-text-muted" value="#6b7280" oninput="setVar('--text-muted', this.value)">
+            </div>
+        </div>
+
+        <div class="control-row">
+            <div class="control-label">
+                <b>Border</b>
+                --border
+            </div>
+            <div class="color-wrap">
+                <input type="color" id="c-border" value="#e5e7eb" oninput="setVar('--border', this.value)">
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- TYPOGRAPHY -->
+        <div class="section-header">Typography</div>
+
+        <div class="control-row">
+            <div class="control-label"><b>Font</b>--font</div>
+            <select id="s-font" onchange="setFont(this.value)">
+                <option value="'Syne', sans-serif">Syne</option>
+                <option value="'Playfair Display', serif">Playfair</option>
+                <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+                <option value="'DM Sans', sans-serif">DM Sans</option>
+                <option value="'Raleway', sans-serif">Raleway</option>
+                <option value="'Nunito', sans-serif">Nunito</option>
+            </select>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SHAPE -->
+        <div class="section-header">Shape & Depth</div>
+
+        <div class="control-row">
+            <div class="control-label"><b>Border Radius</b>--radius</div>
+            <div class="slider-wrap">
+                <input type="range" id="r-radius" min="0" max="24" value="12"
+                    oninput="setVar('--radius', this.value + 'px'); document.getElementById('v-radius').textContent = this.value + 'px'">
+                <span class="slider-val" id="v-radius">12px</span>
+            </div>
+        </div>
+
+        <div class="control-row">
+            <div class="control-label"><b>Shadow</b>--shadow</div>
+            <div class="slider-wrap">
+                <input type="range" id="r-shadow" min="0" max="40" value="4"
+                    oninput="setShadow(this.value); document.getElementById('v-shadow').textContent = this.value + 'px'">
+                <span class="slider-val" id="v-shadow">4px</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- PREVIEW -->
+    <main>
+        <div class="preview-label">Live Preview</div>
+
+        <div class="preview-shell" id="preview-shell">
+
+            <!-- Navbar -->
+            <nav class="preview-navbar">
+                <div class="preview-nav-logo">brand<span>.</span></div>
+                <ul class="preview-nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                </ul>
+                <button class="preview-nav-cta">Get Started</button>
+            </nav>
+
+            <!-- Body -->
+            <div class="preview-body">
+
+                <!-- Hero -->
+                <div class="preview-hero">
+                    <div class="preview-hero-text">
+                        <h1>Build <em>faster</em><br>ship better</h1>
+                        <p>A modern design system that adapts to your brand. Instantly preview changes and export clean
+                            CSS variables.</p>
+                        <div class="preview-btn-group">
+                            <button class="preview-btn preview-btn-fill">Get started</button>
+                            <button class="preview-btn preview-btn-outline">Learn more</button>
+                        </div>
+                    </div>
+                    <div class="preview-hero-card">
+                        <div class="preview-hero-card-badge">Live</div>
+                        <div>
+                            <div class="preview-hero-card-value">98.4%</div>
+                            <div class="preview-hero-card-label">Uptime this month</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="preview-stats">
+                    <div class="preview-stat">
+                        <div class="preview-stat-value">12,843</div>
+                        <div class="preview-stat-label">Total Users</div>
+                        <span class="preview-stat-badge badge-green">↑ 14%</span>
+                    </div>
+                    <div class="preview-stat">
+                        <div class="preview-stat-value">₹4.2L</div>
+                        <div class="preview-stat-label">Revenue</div>
+                        <span class="preview-stat-badge badge-blue">This month</span>
+                    </div>
+                    <div class="preview-stat">
+                        <div class="preview-stat-value">342</div>
+                        <div class="preview-stat-label">Active Now</div>
+                        <span class="preview-stat-badge badge-red">↓ 3%</span>
+                    </div>
+                </div>
+
+                <!-- Tags -->
+                <div class="preview-tags">
+                    <span class="preview-tag active">Design</span>
+                    <span class="preview-tag inactive">Development</span>
+                    <span class="preview-tag inactive">Marketing</span>
+                    <span class="preview-tag inactive">Analytics</span>
+                    <span class="preview-tag inactive">Settings</span>
+                </div>
+
+                <!-- Cards -->
+                <div class="preview-cards">
+                    <div class="preview-card">
+                        <div class="preview-card-icon icon-primary">🎨</div>
+                        <h3>Design System</h3>
+                        <p>Tokens, colors, and spacing all in one place.</p>
+                        <span class="tag">UI</span>
+                    </div>
+                    <div class="preview-card">
+                        <div class="preview-card-icon icon-secondary">⚡</div>
+                        <h3>Fast Exports</h3>
+                        <p>Copy your theme as clean CSS variables instantly.</p>
+                        <span class="tag">Dev</span>
+                    </div>
+                    <div class="preview-card">
+                        <div class="preview-card-icon icon-accent">✦</div>
+                        <h3>Live Preview</h3>
+                        <p>See every change reflected in real time, instantly.</p>
+                        <span class="tag">Live</span>
+                    </div>
+                </div>
+
+                <!-- Input demo -->
+                <div class="preview-form-row">
+                    <input class="preview-input" type="text" placeholder="Enter your email address...">
+                    <button class="preview-nav-cta">Subscribe</button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- EXPORT MODAL -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-title">Export CSS Variables</span>
+                <button class="modal-close" onclick="closeExport()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="code-block" id="export-code"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeExport()">Close</button>
+                <button class="btn btn-primary" onclick="copyCSS()">Copy to clipboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">✓ Copied to clipboard</div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
